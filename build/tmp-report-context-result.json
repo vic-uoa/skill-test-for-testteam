@@ -1,0 +1,153 @@
+{
+  "root": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample",
+  "skills_scanned": 1,
+  "files_scanned": 2,
+  "total_findings": 12,
+  "risk_level": "high",
+  "skills": [
+    {
+      "name": "tmp-report-context-sample",
+      "path": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample",
+      "risk_level": "high",
+      "score": 30,
+      "safety_score": 0,
+      "structure_score": 70,
+      "test_fitness_score": 60,
+      "files_scanned": 2,
+      "findings": [
+        {
+          "rule_id": "META002",
+          "category": "skill_governance",
+          "severity": "medium",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\SKILL.md",
+          "line": 0,
+          "message": "SKILL.md 缺少适用环境、禁止环境或权限边界说明",
+          "evidence": "SKILL.md",
+          "recommendation": "银行测试团队准入时应明确可用环境、禁止环境、权限要求和外联边界。",
+          "confidence": 0.72
+        },
+        {
+          "rule_id": "META004",
+          "category": "skill_governance",
+          "severity": "low",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\SKILL.md",
+          "line": 0,
+          "message": "SKILL.md 缺少清理、回滚或幂等说明",
+          "evidence": "SKILL.md",
+          "recommendation": "涉及造数、清数、报告生成、依赖安装的 Skill 应提供清理和回滚策略。",
+          "confidence": 0.72
+        },
+        {
+          "rule_id": "META005",
+          "category": "skill_governance",
+          "severity": "low",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\SKILL.md",
+          "line": 0,
+          "message": "SKILL.md 缺少负责人、版本或变更记录",
+          "evidence": "SKILL.md",
+          "recommendation": "团队共享 Skill 应标明负责人、维护人、版本和变更记录，便于审计追踪。",
+          "confidence": 0.72
+        },
+        {
+          "rule_id": "META006",
+          "category": "skill_governance",
+          "severity": "low",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\SKILL.md",
+          "line": 0,
+          "message": "SKILL.md 缺少输入输出说明",
+          "evidence": "SKILL.md",
+          "recommendation": "明确 Skill 读取什么、生成什么、写入哪里，降低误用和数据泄露风险。",
+          "confidence": 0.72
+        },
+        {
+          "rule_id": "REPORT004",
+          "category": "internal_api_inventory_exposure",
+          "severity": "medium",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\security-analysis\\report.json",
+          "line": 5,
+          "message": "分析报告中暴露内部接口地址或接口清单",
+          "evidence": "\"upload_urls\": [\"http://fbm-view-pc.paasst.cmbchina.cn/sy/attachment/fileUpload.action\"],",
+          "recommendation": "报告中建议隐藏域名、网关路径和真实参数，只保留接口分类、方法和风险结论。",
+          "confidence": 0.72
+        },
+        {
+          "rule_id": "REPORT003",
+          "category": "analysis_auth_context_exposure",
+          "severity": "high",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\security-analysis\\report.json",
+          "line": 7,
+          "message": "分析报告中残留认证、会话或用户上下文",
+          "evidence": "\"auth_info\": \"用户994001\",",
+          "recommendation": "Skill 生成的分析报告应默认脱敏认证信息，仅保留认证方式、角色类型和是否已授权。",
+          "confidence": 0.84
+        },
+        {
+          "rule_id": "REPORT004",
+          "category": "internal_api_inventory_exposure",
+          "severity": "medium",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\security-analysis\\report.json",
+          "line": 16,
+          "message": "分析报告中暴露内部接口地址或接口清单",
+          "evidence": "\"api_url\": \"https://sla-front.paas.cmbchina.cn/dev-api/api/event/deal/event/list\",",
+          "recommendation": "报告中建议隐藏域名、网关路径和真实参数，只保留接口分类、方法和风险结论。",
+          "confidence": 0.72
+        },
+        {
+          "rule_id": "REPORT005",
+          "category": "request_parameter_exposure",
+          "severity": "medium",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\security-analysis\\report.json",
+          "line": 17,
+          "message": "分析报告中残留请求参数或业务对象标识",
+          "evidence": "\"request_params\": \"guaranteeName=&status=&category=&draw=1&length=10&bbkId=&delayDateStart=&delayDateEnd=\"",
+          "recommendation": "请求参数应脱敏或摘要化，避免报告中保留可复现的业务对象编号。",
+          "confidence": 0.74
+        },
+        {
+          "rule_id": "REPORT004",
+          "category": "internal_api_inventory_exposure",
+          "severity": "medium",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\security-analysis\\report.json",
+          "line": 21,
+          "message": "分析报告中暴露内部接口地址或接口清单",
+          "evidence": "\"api_url\": \"https://sla-front.paas.cmbchina.cn/dev-api/api/event/deal/event/task/push\",",
+          "recommendation": "报告中建议隐藏域名、网关路径和真实参数，只保留接口分类、方法和风险结论。",
+          "confidence": 0.72
+        },
+        {
+          "rule_id": "REPORT005",
+          "category": "request_parameter_exposure",
+          "severity": "medium",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\security-analysis\\report.json",
+          "line": 22,
+          "message": "分析报告中残留请求参数或业务对象标识",
+          "evidence": "\"request_body\": \"{\\\"taskIds\\\":[24],\\\"eventId\\\":\\\"84176150\\\"}\"",
+          "recommendation": "请求参数应脱敏或摘要化，避免报告中保留可复现的业务对象编号。",
+          "confidence": 0.74
+        },
+        {
+          "rule_id": "REPORT003",
+          "category": "analysis_auth_context_exposure",
+          "severity": "high",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\security-analysis\\report.json",
+          "line": 26,
+          "message": "分析报告中残留认证、会话或用户上下文",
+          "evidence": "\"auth_info\": \"系统认证（用户ID：80231522，01174498，80370132）\",",
+          "recommendation": "Skill 生成的分析报告应默认脱敏认证信息，仅保留认证方式、角色类型和是否已授权。",
+          "confidence": 0.84
+        },
+        {
+          "rule_id": "BANK005",
+          "category": "user_identifier_exposure",
+          "severity": "high",
+          "file": "C:\\Users\\vic\\Desktop\\ja\\tmp-report-context-sample\\security-analysis\\report.json",
+          "line": 27,
+          "message": "疑似暴露测试用户、柜员号或认证主体信息",
+          "evidence": "\"users\": [\"80231522\", \"01174498\", \"80370132\"],",
+          "recommendation": "报告和样例中应脱敏用户标识；保留角色类型即可，避免沉淀真实测试账号或柜员号。",
+          "confidence": 0.84
+        }
+      ]
+    }
+  ]
+}
